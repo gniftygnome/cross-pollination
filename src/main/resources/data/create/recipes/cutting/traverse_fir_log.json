@@ -1,0 +1,14 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "traverse:fir_log"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "item": "traverse:stripped_fir_log"
+    }
+  ]
+}

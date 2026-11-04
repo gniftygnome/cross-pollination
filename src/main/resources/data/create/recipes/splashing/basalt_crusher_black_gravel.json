@@ -1,0 +1,18 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "basalt-crusher:black_gravel"
+    }
+  ],
+  "results": [
+    {
+      "chance": 0.25,
+      "item": "basalt-crusher:obsidian_shard"
+    },
+    {
+      "chance": 0.125,
+      "item": "create:zinc_nugget"
+    }
+  ]
+}

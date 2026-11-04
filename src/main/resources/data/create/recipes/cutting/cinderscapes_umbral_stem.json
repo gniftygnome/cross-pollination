@@ -1,0 +1,14 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "cinderscapes:umbral_stem"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "item": "cinderscapes:stripped_umbral_stem"
+    }
+  ]
+}

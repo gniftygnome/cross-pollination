@@ -1,0 +1,19 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "terrestria:basalt_sand"
+    }
+  ],
+  "results": [
+    {
+      "chance": 0.125,
+      "count": 3,
+      "item": "create:zinc_nugget"
+    },
+    {
+      "chance": 0.05,
+      "item": "terrestria:basalt_dirt"
+    }
+  ]
+}

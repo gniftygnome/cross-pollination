@@ -19,6 +19,7 @@ loom {
             name "Data Generation"
             vmArg "-Dfabric-api.datagen"
             vmArg "-Dfabric-api.datagen.output-dir=${file("src/main/generated")}"
+            // vv  Loom 1.9 (1.21.4) this will be `modId = rootProject.name` or `modId = project.archives_base_name`  vv
             vmArg "-Dfabric-api.datagen.modid=${project.archives_base_name}"
 
             runDir "build/datagen"
@@ -52,6 +53,11 @@ repositories {
         name = "ModMenu"
         url = "https://maven.terraformersmc.com/releases"
     }
+
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+    }
 }
 
 dependencies {
@@ -78,6 +84,7 @@ dependencies {
     modApi("com.terraformersmc:cinderscapes:${project.cinderscapes_version}") {
         exclude group: "com.github.glitchfiend"
     }
+    modApi("maven.modrinth:basalt-crusher:${project.basalt_crusher_version}")
 }
 
 processResources {

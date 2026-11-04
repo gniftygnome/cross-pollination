@@ -1,0 +1,23 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "minecraft:saddle"
+    },
+    {
+      "tag": "c:shears"
+    }
+  ],
+  "keepHeldItem": true,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:leather"
+    },
+    {
+      "chance": 0.5,
+      "count": 2,
+      "item": "minecraft:iron_nugget"
+    }
+  ]
+}

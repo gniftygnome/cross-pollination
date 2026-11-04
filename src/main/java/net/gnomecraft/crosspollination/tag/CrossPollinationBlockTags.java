@@ -7,7 +7,7 @@ import net.minecraft.registry.tag.TagKey;
 import net.minecraft.util.Identifier;
 
 public final class CrossPollinationBlockTags {
-	public static final TagKey<Block> BASALTS = CrossPollinationBlockTags.of(Identifier.of("c", "basalts"));
+	public static final TagKey<Block> COMMON_BASALTS = CrossPollinationBlockTags.of(Identifier.of("c", "basalts"));
 
 	public static void init() {
 	}

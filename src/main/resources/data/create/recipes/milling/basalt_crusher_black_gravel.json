@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "basalt-crusher:black_gravel"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "basalt-crusher:obsidian_shard"
+    }
+  ]
+}

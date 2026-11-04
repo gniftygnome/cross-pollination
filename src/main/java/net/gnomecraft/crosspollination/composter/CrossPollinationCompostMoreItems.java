@@ -1,11 +1,16 @@
 package net.gnomecraft.crosspollination.composter;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.gnomecraft.crosspollination.CrossPollination;
 import net.gnomecraft.crosspollination.config.CrossPollinationConfig;
+import net.gnomecraft.crosspollination.tag.CrossPollinationItemTags;
 import net.minecraft.block.ComposterBlock;
 import net.minecraft.item.Items;
+import net.minecraft.registry.Registries;
 
 public class CrossPollinationCompostMoreItems {
+    private static boolean modsRegistered = false;
+
     public static void init() {
         CrossPollinationConfig config = CrossPollination.getConfig();
 
@@ -38,5 +43,25 @@ public class CrossPollinationCompostMoreItems {
         if (config.compostPotatoes) {
             ComposterBlock.registerCompostableItem(0.65f, Items.POISONOUS_POTATO);
         }
+
+        // Shoe-horn this in when tags become available ... ick.
+        CommonLifecycleEvents.TAGS_LOADED.register((registryManager, client) -> {
+            if (!modsRegistered) {
+                modsRegistered = true;
+                Registries.ITEM.forEach(item -> {
+                    // Add modded fishes
+                    if (config.compostFish) {
+                        if (item.getDefaultStack().isIn(CrossPollinationItemTags.MODDED_FISHES)) {
+                            ComposterBlock.registerCompostableItem(0.50f, item);
+                        }
+                    }
+
+                    // Add modded generic vegetation
+                    if (item.getDefaultStack().isIn(CrossPollinationItemTags.MODDED_VEG)) {
+                        ComposterBlock.registerCompostableItem(0.30f, item);
+                    }
+                });
+            }
+        });
     }
 }
