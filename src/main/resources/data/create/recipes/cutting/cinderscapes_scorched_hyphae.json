@@ -1,0 +1,14 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "cinderscapes:scorched_hyphae"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "item": "cinderscapes:stripped_scorched_hyphae"
+    }
+  ]
+}

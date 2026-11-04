@@ -7,7 +7,12 @@ import net.minecraft.registry.tag.TagKey;
 import net.minecraft.util.Identifier;
 
 public class CrossPollinationItemTags {
-    public static final TagKey<Item> COMMON_STONES = CrossPollinationItemTags.of(Identifier.of("c", "stones"));
+    public static final TagKey<Item> COMMON_GRAVEL = CrossPollinationItemTags.of(Identifier.of("c", "gravel"));
+
+    // Tag of items which, if present, should be treated as generic compostable fishes
+    public static final TagKey<Item> MODDED_FISHES = CrossPollinationItemTags.of(Identifier.of(CrossPollination.MOD_ID, "modded_fishes"));
+    // Tag of items which, if present, should be treated as generic compostable vegetation
+    public static final TagKey<Item> MODDED_VEG = CrossPollinationItemTags.of(Identifier.of(CrossPollination.MOD_ID, "modded_veg"));
 
     // Create mod compatibility 1.20.1 (replaced by stripped_logs and stripped_woods in 1.21)
     public static final TagKey<Item> MODDED_STRIPPED_LOGS = CrossPollinationItemTags.of(Identifier.of("create", "modded_stripped_logs"));

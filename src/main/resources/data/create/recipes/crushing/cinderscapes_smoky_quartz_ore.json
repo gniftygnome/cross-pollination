@@ -1,0 +1,31 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "cinderscapes:smoky_quartz_ore"
+    }
+  ],
+  "processingTime": 350,
+  "results": [
+    {
+      "count": 2,
+      "item": "cinderscapes:smoky_quartz"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:nether_quartz"
+    },
+    {
+      "chance": 0.25,
+      "item": "cinderscapes:ash_pile"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "minecraft:netherrack"
+    }
+  ]
+}

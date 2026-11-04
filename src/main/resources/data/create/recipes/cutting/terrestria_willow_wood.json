@@ -1,0 +1,14 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "terrestria:willow_wood"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "item": "terrestria:stripped_willow_wood"
+    }
+  ]
+}

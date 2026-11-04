@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "terrestria:lush_desert",
+    "terrestria:volcanic_island",
+    "traverse:desert_shrubland"
+  ]
+}

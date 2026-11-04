@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "basalt-crusher:black_gravel"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "terrestria:basalt_sand"
+    },
+    {
+      "chance": 0.1,
+      "item": "basalt-crusher:obsidian_shard"
+    },
+    {
+      "chance": 0.05,
+      "item": "terrestria:basalt_dirt"
+    }
+  ]
+}

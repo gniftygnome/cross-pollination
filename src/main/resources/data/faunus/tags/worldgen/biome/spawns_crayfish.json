@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "terrestria:cypress_forest",
+    "terrestria:hemlock_rainforest",
+    "terrestria:lush_redwood_forest",
+    "terrestria:rainbow_rainforest",
+    "terrestria:redwood_forest",
+    "traverse:coniferous_forest"
+  ]
+}
