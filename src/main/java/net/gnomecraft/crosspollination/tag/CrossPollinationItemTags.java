@@ -22,7 +22,7 @@ public class CrossPollinationItemTags {
     }
 
     private static TagKey<Item> of(String path) {
-        return CrossPollinationItemTags.of(new Identifier(CrossPollination.MOD_ID, path));
+        return CrossPollinationItemTags.of(Identifier.of(CrossPollination.MOD_ID, path));
     }
 
     private static TagKey<Item> of(Identifier id) {

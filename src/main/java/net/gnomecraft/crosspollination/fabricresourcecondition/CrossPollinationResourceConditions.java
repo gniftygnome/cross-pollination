@@ -1,33 +1,42 @@
 package net.gnomecraft.crosspollination.fabricresourcecondition;
 
-import net.fabricmc.fabric.api.resource.conditions.v1.ConditionJsonProvider;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.gnomecraft.crosspollination.CrossPollination;
 import net.minecraft.util.Identifier;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public class CrossPollinationResourceConditions {
-    private static final Identifier ALL_CONFIG_BOOLEANS_ENABLED = new Identifier(CrossPollination.MOD_ID, "all_config_booleans_enabled");
-    private static final Identifier ANY_CONFIG_BOOLEANS_ENABLED = new Identifier(CrossPollination.MOD_ID, "any_config_booleans_enabled");
+    public static final ResourceConditionType<ConfigBooleansResourceCondition> ALL_CONFIG_BOOLEANS_ENABLED =
+            ResourceConditionType.create(
+                    Identifier.of(CrossPollination.MOD_ID, "all_config_booleans_enabled"),
+                    ConfigBooleansResourceCondition.ALL_CODEC
+            );
+
+    public static final ResourceConditionType<ConfigBooleansResourceCondition> ANY_CONFIG_BOOLEANS_ENABLED =
+            ResourceConditionType.create(
+                    Identifier.of(CrossPollination.MOD_ID, "any_config_booleans_enabled"),
+                    ConfigBooleansResourceCondition.ANY_CODEC
+            );
 
     /**
      * Create a condition that returns true if all of the passed config booleans are enabled.
      */
-    public static ConditionJsonProvider allConfigBooleansEnabled(String... configBooleans) {
-        return ResourceConditionsImpl.configBooleans(ALL_CONFIG_BOOLEANS_ENABLED, configBooleans);
+    public static ResourceCondition allConfigBooleansEnabled(String... configBooleans) {
+        return ResourceConditionsImpl.configBooleans(true, configBooleans);
     }
 
     /**
      * Create a condition that returns true if at least one of the passed config booleans is enabled.
      */
-    public static ConditionJsonProvider anyConfigBooleansEnabled(String... configBooleans) {
-        return ResourceConditionsImpl.configBooleans(ANY_CONFIG_BOOLEANS_ENABLED, configBooleans);
+    public static ResourceCondition anyConfigBooleansEnabled(String... configBooleans) {
+        return ResourceConditionsImpl.configBooleans(false, configBooleans);
     }
 
     public static void init() {
-    }
-
-    static {
-        ResourceConditions.register(ALL_CONFIG_BOOLEANS_ENABLED, object -> ResourceConditionsImpl.configBooleanEnabled(object, true));
-        ResourceConditions.register(ANY_CONFIG_BOOLEANS_ENABLED, object -> ResourceConditionsImpl.configBooleanEnabled(object, false));
+        ResourceConditions.register(ALL_CONFIG_BOOLEANS_ENABLED);
+        ResourceConditions.register(ANY_CONFIG_BOOLEANS_ENABLED);
     }
 }

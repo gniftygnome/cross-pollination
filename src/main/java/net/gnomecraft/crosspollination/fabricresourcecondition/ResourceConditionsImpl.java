@@ -1,52 +1,25 @@
 package net.gnomecraft.crosspollination.fabricresourcecondition;
 
 import com.google.common.base.Preconditions;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import net.fabricmc.fabric.api.resource.conditions.v1.ConditionJsonProvider;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.gnomecraft.crosspollination.CrossPollination;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.JsonHelper;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.Field;
+import java.util.List;
 
+@NullMarked
 public class ResourceConditionsImpl {
-    protected static ConditionJsonProvider configBooleans(Identifier id, String... configBooleans) {
+    protected static ResourceCondition configBooleans(boolean requireAll, String... configBooleans) {
         Preconditions.checkArgument(configBooleans.length > 0, "Must register at least one config boolean.");
-
-        return new ConditionJsonProvider() {
-            @Override
-            public Identifier getConditionId() {
-                return id;
-            }
-
-            @Override
-            public void writeParameters(JsonObject object) {
-                JsonArray array = new JsonArray();
-
-                for (String fieldName : configBooleans) {
-                    array.add(fieldName);
-                }
-
-                object.add("values", array);
-            }
-        };
+        return new ConfigBooleansResourceCondition(List.of(configBooleans), requireAll);
     }
 
-    protected static boolean configBooleanEnabled(JsonObject object, boolean and) {
-        JsonArray array = JsonHelper.getArray(object, "values");
-
-        for (JsonElement element : array) {
-            if (element.isJsonPrimitive()) {
-                if (getConfigBooleanByName(CrossPollination.getConfig(), element.getAsString()) != and) {
-                    return !and;
-                }
-            } else {
-                throw new JsonParseException("Invalid config field entry: " + element);
+    protected static boolean configBooleanEnabled(List<String> values, boolean and) {
+        for (String fieldName : values) {
+            if (getConfigBooleanByName(CrossPollination.getConfig(), fieldName) != and) {
+                return !and;
             }
         }
 
@@ -54,7 +27,7 @@ public class ResourceConditionsImpl {
     }
 
     @Nullable
-    private static Object getConfigFieldByName(@NotNull Object config, @NotNull String name) {
+    private static Object getConfigFieldByName(Object config, String name) {
         try {
             Field field = config.getClass().getDeclaredField(name);
             field.setAccessible(true);
@@ -64,7 +37,7 @@ public class ResourceConditionsImpl {
         }
     }
 
-    private static boolean getConfigBooleanByName(@NotNull Object config, @NotNull String name) {
+    private static boolean getConfigBooleanByName(Object config, String name) {
         Object value = getConfigFieldByName(config, name);
         if (value instanceof Boolean) {
             return (boolean) value;

@@ -14,6 +14,5 @@
   "text.autoconfig.cross-pollination.option.craftableGildedBlackstone": "Craft gilded blackstone?",
   "text.autoconfig.cross-pollination.option.craftableSaddle": "Craft saddles?",
   "text.autoconfig.cross-pollination.option.dirtToGrassBlock": "Craft grass blocks from dirt and wheat seeds?",
-  "text.autoconfig.cross-pollination.option.mossCarpetToBlocks": "Craft moss blocks from moss carpet and bone meal?",
-  "text.autoconfig.cross-pollination.option.snowToWater": "Smelt powder snow buckets into water buckets?"
+  "text.autoconfig.cross-pollination.option.mossCarpetToBlocks": "Craft moss blocks from moss carpet and bone meal?"
 }

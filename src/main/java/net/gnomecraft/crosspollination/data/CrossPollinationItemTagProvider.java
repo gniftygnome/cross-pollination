@@ -9,9 +9,11 @@ import net.gnomecraft.crosspollination.tag.CrossPollinationItemTags;
 import net.minecraft.item.Items;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.Identifier;
+import org.jspecify.annotations.NullMarked;
 
 import java.util.concurrent.CompletableFuture;
 
+@NullMarked
 public class CrossPollinationItemTagProvider extends FabricTagProvider.ItemTagProvider {
     protected CrossPollinationItemTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
         super(output, registriesFuture);
@@ -19,10 +21,10 @@ public class CrossPollinationItemTagProvider extends FabricTagProvider.ItemTagPr
 
     @Override
     public void configure(RegistryWrapper.WrapperLookup registries) {
-        getOrCreateTagBuilder(CrossPollinationItemTags.COMMON_GRAVEL)
+        valueLookupBuilder(CrossPollinationItemTags.COMMON_GRAVEL)
                 .add(Items.GRAVEL);
 
-        getOrCreateTagBuilder(CrossPollinationItemTags.MODDED_FISHES)
+        getTagBuilder(CrossPollinationItemTags.MODDED_FISHES)
                 .addOptional(Identifier.of("croptopia", "anchovy"))
                 .addOptional(Identifier.of("croptopia", "shrimp"))
                 .addOptional(Identifier.of("croptopia", "tuna"))
@@ -74,10 +76,10 @@ public class CrossPollinationItemTagProvider extends FabricTagProvider.ItemTagPr
                 .addOptional(Identifier.of("exlinefishing", "stringfish"))
                 .addOptional(Identifier.of("exlinefishing", "sweetfish"));
 
-        getOrCreateTagBuilder(CrossPollinationItemTags.MODDED_VEG)
+        getTagBuilder(CrossPollinationItemTags.MODDED_VEG)
                 .addOptional(Identifier.of("croptopia", "sea_lettuce"));
 
-        getOrCreateTagBuilder(CrossPollinationItemTags.MODDED_STRIPPED_LOGS)
+        valueLookupBuilder(CrossPollinationItemTags.MODDED_STRIPPED_LOGS)
                 .add(CinderscapesItems.STRIPPED_SCORCHED_STEM)
                 .add(CinderscapesItems.STRIPPED_UMBRAL_STEM)
                 .add(TerrestriaItems.CYPRESS.strippedLog)
@@ -96,7 +98,7 @@ public class CrossPollinationItemTagProvider extends FabricTagProvider.ItemTagPr
                 .add(TerrestriaItems.YUCCA_PALM.strippedLog)
                 .add(TraverseItems.STRIPPED_FIR_LOG);
 
-        getOrCreateTagBuilder(CrossPollinationItemTags.MODDED_STRIPPED_WOOD)
+        valueLookupBuilder(CrossPollinationItemTags.MODDED_STRIPPED_WOOD)
                 .add(CinderscapesItems.STRIPPED_SCORCHED_HYPHAE)
                 .add(CinderscapesItems.STRIPPED_UMBRAL_HYPHAE)
                 .add(TerrestriaItems.CYPRESS.strippedWood)

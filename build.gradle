@@ -1,10 +1,10 @@
 plugins {
-    id 'fabric-loom' version '1.7.+'
+    id 'fabric-loom' version '1.13.+'
     id 'maven-publish'
 }
 
-sourceCompatibility = JavaVersion.VERSION_17
-targetCompatibility = JavaVersion.VERSION_17
+sourceCompatibility = JavaVersion.VERSION_21
+targetCompatibility = JavaVersion.VERSION_21
 
 archivesBaseName = project.archives_base_name
 version = project.mod_version
@@ -19,8 +19,7 @@ loom {
             name "Data Generation"
             vmArg "-Dfabric-api.datagen"
             vmArg "-Dfabric-api.datagen.output-dir=${file("src/main/generated")}"
-            // vv  Loom 1.9 (1.21.4) this will be `modId = rootProject.name` or `modId = project.archives_base_name`  vv
-            vmArg "-Dfabric-api.datagen.modid=${project.archives_base_name}"
+            vmArg "-Dmodid=${project.archives_base_name}"
 
             runDir "build/datagen"
         }
@@ -50,8 +49,8 @@ repositories {
     }
 
     maven {
-        name = "ModMenu"
-        url = "https://maven.terraformersmc.com/releases"
+        name = 'TerraformersMC'
+        url = 'https://maven.terraformersmc.com/'
     }
 
     maven {
@@ -75,15 +74,9 @@ dependencies {
     modImplementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 
     // APIs
-    modApi("com.terraformersmc:traverse:${project.traverse_version}") {
-        exclude group: "com.github.glitchfiend"
-    }
-    modApi("com.terraformersmc:terrestria:${project.terrestria_version}") {
-        exclude group: "com.github.glitchfiend"
-    }
-    modApi("com.terraformersmc:cinderscapes:${project.cinderscapes_version}") {
-        exclude group: "com.github.glitchfiend"
-    }
+    modApi("com.terraformersmc:traverse-common:${project.traverse_version}")
+    modApi("com.terraformersmc:terrestria-common:${project.terrestria_version}")
+    modApi("com.terraformersmc:cinderscapes-common:${project.cinderscapes_version}")
     modApi("maven.modrinth:basalt-crusher:${project.basalt_crusher_version}")
 }
 
@@ -96,8 +89,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    // Minecraft 1.18 (1.18-pre2) upwards uses Java 17.
-    it.options.release = 17
+    it.options.release = 21
 }
 
 java {

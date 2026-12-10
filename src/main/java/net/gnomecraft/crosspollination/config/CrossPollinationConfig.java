@@ -41,7 +41,4 @@ public class CrossPollinationConfig implements ConfigData {
 
     @ConfigEntry.Category("recipes")
     public Boolean mossCarpetToBlocks = true;
-
-    @ConfigEntry.Category("recipes")
-    public Boolean snowToWater = true;
 }

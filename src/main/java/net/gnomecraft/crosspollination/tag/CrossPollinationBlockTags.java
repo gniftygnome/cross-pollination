@@ -13,7 +13,7 @@ public final class CrossPollinationBlockTags {
 	}
 
 	private static TagKey<Block> of(String path) {
-		return CrossPollinationBlockTags.of(new Identifier(CrossPollination.MOD_ID, path));
+		return CrossPollinationBlockTags.of(Identifier.of(CrossPollination.MOD_ID, path));
 	}
 
 	private static TagKey<Block> of(Identifier id) {
