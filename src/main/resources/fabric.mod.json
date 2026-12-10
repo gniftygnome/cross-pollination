@@ -33,9 +33,9 @@
     "CrossPollination.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.12.12",
+    "fabricloader": ">=0.17.3",
     "fabric-api": "*",
-    "minecraft": ">=1.20"
+    "minecraft": ">=1.21.11"
   },
   "breaks": {
     "skys-the-limit": "*"

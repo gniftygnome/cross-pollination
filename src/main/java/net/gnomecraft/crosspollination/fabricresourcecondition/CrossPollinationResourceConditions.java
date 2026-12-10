@@ -4,20 +4,20 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.gnomecraft.crosspollination.CrossPollination;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
 public class CrossPollinationResourceConditions {
     public static final ResourceConditionType<ConfigBooleansResourceCondition> ALL_CONFIG_BOOLEANS_ENABLED =
             ResourceConditionType.create(
-                    Identifier.of(CrossPollination.MOD_ID, "all_config_booleans_enabled"),
+                    Identifier.fromNamespaceAndPath(CrossPollination.MOD_ID, "all_config_booleans_enabled"),
                     ConfigBooleansResourceCondition.ALL_CODEC
             );
 
     public static final ResourceConditionType<ConfigBooleansResourceCondition> ANY_CONFIG_BOOLEANS_ENABLED =
             ResourceConditionType.create(
-                    Identifier.of(CrossPollination.MOD_ID, "any_config_booleans_enabled"),
+                    Identifier.fromNamespaceAndPath(CrossPollination.MOD_ID, "any_config_booleans_enabled"),
                     ConfigBooleansResourceCondition.ANY_CODEC
             );
 

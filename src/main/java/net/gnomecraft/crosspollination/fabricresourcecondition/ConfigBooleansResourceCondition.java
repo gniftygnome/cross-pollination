@@ -5,7 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.minecraft.registry.RegistryOps;
+import net.minecraft.resources.RegistryOps;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -31,7 +31,7 @@ public record ConfigBooleansResourceCondition(List<String> values, boolean requi
     }
 
     @Override
-    public boolean test(RegistryOps.@Nullable RegistryInfoGetter registryLookup) {
+    public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryLookup) {
         return ResourceConditionsImpl.configBooleanEnabled(this.values, this.requireAll);
     }
 }
