@@ -2,7 +2,7 @@
   "type": "create:milling",
   "ingredients": [
     {
-      "item": "basalt-crusher:black_gravel"
+      "item": "basalt-crusher:volcanic_gravel"
     }
   ],
   "processingTime": 250,

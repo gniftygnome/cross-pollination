@@ -1,16 +1,16 @@
 {
   "replace": false,
   "values": [
-    "terrestria:basalt",
-    "terrestria:basalt_bricks",
-    "terrestria:basalt_brick_stairs",
-    "terrestria:basalt_brick_wall",
-    "terrestria:basalt_stairs",
-    "terrestria:basalt_wall",
-    "terrestria:chiseled_basalt_bricks",
-    "terrestria:cracked_basalt_bricks",
-    "terrestria:smooth_basalt",
-    "terrestria:smooth_basalt_stairs",
-    "terrestria:smooth_basalt_wall"
+    "terrestria:volcanic_rock",
+    "terrestria:volcanic_rock_bricks",
+    "terrestria:volcanic_rock_brick_stairs",
+    "terrestria:volcanic_rock_brick_wall",
+    "terrestria:volcanic_rock_stairs",
+    "terrestria:volcanic_rock_wall",
+    "terrestria:chiseled_volcanic_rock_bricks",
+    "terrestria:cracked_volcanic_rock_bricks",
+    "terrestria:smooth_volcanic_rock",
+    "terrestria:smooth_volcanic_rock_stairs",
+    "terrestria:smooth_volcanic_rock_wall"
   ]
 }

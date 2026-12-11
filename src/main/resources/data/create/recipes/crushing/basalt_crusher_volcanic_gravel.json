@@ -2,13 +2,13 @@
   "type": "create:crushing",
   "ingredients": [
     {
-      "item": "basalt-crusher:black_gravel"
+      "item": "basalt-crusher:volcanic_gravel"
     }
   ],
   "processingTime": 250,
   "results": [
     {
-      "item": "terrestria:basalt_sand"
+      "item": "terrestria:volcanic_sand"
     },
     {
       "chance": 0.1,
@@ -16,7 +16,7 @@
     },
     {
       "chance": 0.05,
-      "item": "terrestria:basalt_dirt"
+      "item": "terrestria:andisol"
     }
   ]
 }

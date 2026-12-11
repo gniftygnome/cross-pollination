@@ -10,12 +10,12 @@
   "type": "create:pressing",
   "ingredients": [
     {
-      "item": "terrestria:basalt_grass_block"
+      "item": "terrestria:andisol_grass_block"
     }
   ],
   "results": [
     {
-      "item": "terrestria:andisol_grass_path"
+      "item": "terrestria:andisol_dirt_path"
     }
   ]
 }

@@ -4,5 +4,5 @@
   "ingredient": {
     "tag": "create:stone_types/volcanic_rock"
   },
-  "result": "terrestria:basalt"
+  "result": "terrestria:volcanic_rock"
 }

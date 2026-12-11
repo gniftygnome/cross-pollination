@@ -9,27 +9,12 @@ group = project.maven_group
 
 loom {
     accessWidenerPath = file("src/main/resources/cross-pollination.accesswidener")
-
-    runs {
-        datagen {
-            inherit server
-            name "Data Generation"
-            vmArg "-Dfabric-api.datagen"
-            vmArg "-Dfabric-api.datagen.output-dir=${file("src/main/generated")}"
-            vmArg "-Dmodid=${project.archives_base_name}"
-
-            runDir "build/datagen"
-        }
-    }
 }
 
-sourceSets {
-    main {
-        resources {
-            srcDirs += [
-                    "src/main/generated"
-            ]
-        }
+fabricApi {
+    configureDataGeneration {
+        client = true
+        modId = "cross-pollination"
     }
 }
 
@@ -70,9 +55,11 @@ dependencies {
     implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 
     // APIs
-    api("com.terraformersmc:traverse-common:${project.traverse_version}")
-    api("com.terraformersmc:terrestria-common:${project.terrestria_version}")
-    api("com.terraformersmc:cinderscapes-common:${project.cinderscapes_version}")
+    api("com.terraformersmc:traverse:${project.traverse_version}")
+    api("com.terraformersmc:terrestria:${project.terrestria_version}")
+    api("com.terraformersmc:cinderscapes:${project.cinderscapes_version}") {
+        exclude(group: "com.github.ramixin")
+    }
     api("maven.modrinth:basalt-crusher:${project.basalt_crusher_version}")
 }
 
@@ -85,14 +72,15 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 21
+    it.options.encoding = "UTF-8"
+    it.options.release = 25
 }
 
 java {
     withSourcesJar()
 
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {

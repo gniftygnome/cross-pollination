@@ -2,13 +2,13 @@
   "type": "create:milling",
   "ingredients": [
     {
-      "item": "terrestria:basalt_cobblestone"
+      "item": "terrestria:volcanic_rock_cobblestone"
     }
   ],
   "processingTime": 250,
   "results": [
     {
-      "item": "basalt-crusher:black_gravel"
+      "item": "basalt-crusher:volcanic_gravel"
     }
   ]
 }

@@ -1,7 +1,7 @@
 package net.gnomecraft.crosspollination.data;
 
 import com.terraformersmc.terrestria.Terrestria;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.gnomecraft.basaltcrusher.BasaltCrusher;
@@ -20,11 +20,12 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NullMarked;
 
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 
 @NullMarked
 public class CrossPollinationRecipeProvider extends FabricRecipeProvider {
-    protected CrossPollinationRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    protected CrossPollinationRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
@@ -78,7 +79,7 @@ public class CrossPollinationRecipeProvider extends FabricRecipeProvider {
                         .pattern("dg")
                         .pattern("gd")
                         .define('d', Items.DIRT)
-                        .define('g', BasaltCrusher.VOLCANIC_GRAVEL_ITEM)
+                        .define('g', Objects.requireNonNull(BasaltCrusher.VOLCANIC_GRAVEL_ITEM))
                         .unlockedBy("has_black_gravel", InventoryChangeTrigger.TriggerInstance.hasItems(BasaltCrusher.VOLCANIC_GRAVEL_ITEM))
                         .save(withConditions(output, ResourceConditions.allModsLoaded(Terrestria.MOD_ID, BasaltCrusher.MOD_ID)));
 

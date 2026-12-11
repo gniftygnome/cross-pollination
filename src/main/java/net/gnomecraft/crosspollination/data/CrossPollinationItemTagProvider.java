@@ -3,8 +3,8 @@ package net.gnomecraft.crosspollination.data;
 import com.terraformersmc.cinderscapes.init.CinderscapesItems;
 import com.terraformersmc.terrestria.init.TerrestriaItems;
 import com.terraformersmc.traverse.item.TraverseItems;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.gnomecraft.crosspollination.tag.CrossPollinationItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.core.HolderLookup;
@@ -14,8 +14,8 @@ import org.jspecify.annotations.NullMarked;
 import java.util.concurrent.CompletableFuture;
 
 @NullMarked
-public class CrossPollinationItemTagProvider extends FabricTagProvider.ItemTagProvider {
-    protected CrossPollinationItemTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+public class CrossPollinationItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
+    protected CrossPollinationItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
@@ -25,6 +25,8 @@ public class CrossPollinationItemTagProvider extends FabricTagProvider.ItemTagPr
                 .add(Items.GRAVEL);
 
         getOrCreateRawBuilder(CrossPollinationItemTags.MODDED_FISHES)
+                .addOptionalElement(Identifier.fromNamespaceAndPath("cozys-improved-cats", "ancient_cod"))
+                .addOptionalElement(Identifier.fromNamespaceAndPath("cozys-improved-cats", "ancient_salmon"))
                 .addOptionalElement(Identifier.fromNamespaceAndPath("croptopia", "anchovy"))
                 .addOptionalElement(Identifier.fromNamespaceAndPath("croptopia", "shrimp"))
                 .addOptionalElement(Identifier.fromNamespaceAndPath("croptopia", "tuna"))
@@ -77,7 +79,15 @@ public class CrossPollinationItemTagProvider extends FabricTagProvider.ItemTagPr
                 .addOptionalElement(Identifier.fromNamespaceAndPath("exlinefishing", "sweetfish"));
 
         getOrCreateRawBuilder(CrossPollinationItemTags.MODDED_VEG)
-                .addOptionalElement(Identifier.fromNamespaceAndPath("croptopia", "sea_lettuce"));
+                .addOptionalElement(Identifier.fromNamespaceAndPath("alexsmobs", "acacia_blossom"))
+                .addOptionalElement(Identifier.fromNamespaceAndPath("alexsmobs", "banana"))
+                .addOptionalElement(Identifier.fromNamespaceAndPath("alexsmobs", "banana_peel"))
+                .addOptionalElement(Identifier.fromNamespaceAndPath("croptopia", "sea_lettuce"))
+                .addOptionalElement(Identifier.fromNamespaceAndPath("livingthings", "banana"))
+                .addOptionalElement(Identifier.fromNamespaceAndPath("spanishdelight", "garlic"))
+                .addOptionalElement(Identifier.fromNamespaceAndPath("spanishdelight", "green_bean"))
+                .addOptionalElement(Identifier.fromNamespaceAndPath("spanishdelight", "green_pepper"))
+                .addOptionalElement(Identifier.fromNamespaceAndPath("spanishdelight", "red_pepper"));
 
         valueLookupBuilder(CrossPollinationItemTags.MODDED_STRIPPED_LOGS)
                 .add(CinderscapesItems.STRIPPED_SCORCHED_STEM)

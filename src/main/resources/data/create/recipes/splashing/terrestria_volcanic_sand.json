@@ -2,7 +2,7 @@
   "type": "create:splashing",
   "ingredients": [
     {
-      "item": "terrestria:basalt_sand"
+      "item": "terrestria:volcanic_sand"
     }
   ],
   "results": [
@@ -13,7 +13,7 @@
     },
     {
       "chance": 0.05,
-      "item": "terrestria:basalt_dirt"
+      "item": "terrestria:andisol"
     }
   ]
 }
