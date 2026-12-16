@@ -25,6 +25,18 @@ repositories {
     // See https://docs.gradle.org/current/userguide/declaring_repositories.html
     // for more information about repositories.
 
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    } // for Create Fly
+
     maven {
         name = "ClothConfig"
         url = "https://maven.shedaniel.me/"
@@ -55,6 +67,7 @@ dependencies {
     implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 
     // APIs
+    api("maven.modrinth:create-fly:${minecraft_version}.2-${create_version}")
     api("com.terraformersmc:traverse:${project.traverse_version}")
     api("com.terraformersmc:terrestria:${project.terrestria_version}")
     api("com.terraformersmc:cinderscapes:${project.cinderscapes_version}") {

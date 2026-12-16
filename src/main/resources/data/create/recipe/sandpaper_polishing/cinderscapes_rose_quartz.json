@@ -1,0 +1,7 @@
+{
+  "type": "create:sandpaper_polishing",
+  "ingredient": "cinderscapes:rose_quartz",
+  "result": {
+    "id": "create:polished_rose_quartz"
+  }
+}

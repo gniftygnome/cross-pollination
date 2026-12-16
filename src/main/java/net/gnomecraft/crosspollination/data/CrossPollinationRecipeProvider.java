@@ -1,6 +1,14 @@
 package net.gnomecraft.crosspollination.data;
 
+import com.terraformersmc.cinderscapes.init.CinderscapesBlockFamilies;
+import com.terraformersmc.cinderscapes.init.CinderscapesItems;
 import com.terraformersmc.terrestria.Terrestria;
+import com.terraformersmc.terrestria.init.TerrestriaItems;
+import com.terraformersmc.terrestria.init.helpers.WoodItems;
+import com.terraformersmc.traverse.block.TraverseBlockFamilies;
+import com.terraformersmc.traverse.item.TraverseItems;
+import com.zurrtum.create.content.kinetics.saw.CuttingRecipe;
+import com.zurrtum.create.content.processing.recipe.ProcessingOutput;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
@@ -9,17 +17,24 @@ import net.gnomecraft.crosspollination.CrossPollination;
 import net.gnomecraft.crosspollination.fabricresourcecondition.CrossPollinationResourceConditions;
 import net.gnomecraft.crosspollination.tag.CrossPollinationItemTags;
 import net.minecraft.advancements.criterion.InventoryChangeTrigger;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.BlockFamily;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import org.jspecify.annotations.NullMarked;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 
@@ -115,6 +130,27 @@ public class CrossPollinationRecipeProvider extends FabricRecipeProvider {
                         .save(withConditions(output, ResourceConditions.anyModsLoaded(Terrestria.MOD_ID, BasaltCrusher.MOD_ID)));
                 createConcretePowder(Items.PINK_CONCRETE_POWDER, Items.PINK_DYE)
                         .save(withConditions(output, ResourceConditions.anyModsLoaded(Terrestria.MOD_ID, BasaltCrusher.MOD_ID)));
+
+                registerWoodBlockFamily(CinderscapesItems.SCORCHED_STEM, CinderscapesItems.SCORCHED_HYPHAE,
+                        CinderscapesItems.STRIPPED_SCORCHED_STEM, CinderscapesItems.STRIPPED_SCORCHED_HYPHAE,
+                        CinderscapesBlockFamilies.SCORCHED);
+                registerWoodBlockFamily(CinderscapesItems.UMBRAL_STEM, CinderscapesItems.UMBRAL_HYPHAE,
+                        CinderscapesItems.STRIPPED_UMBRAL_STEM, CinderscapesItems.STRIPPED_UMBRAL_HYPHAE,
+                        CinderscapesBlockFamilies.UMBRAL);
+
+                registerWoodItems(TerrestriaItems.CYPRESS);
+                registerWoodItems(TerrestriaItems.HEMLOCK);
+                registerWoodItems(TerrestriaItems.JAPANESE_MAPLE);
+                registerWoodItems(TerrestriaItems.REDWOOD);
+                registerWoodItems(TerrestriaItems.RUBBER);
+                registerWoodItems(TerrestriaItems.RAINBOW_EUCALYPTUS);
+                registerWoodItems(TerrestriaItems.SAKURA);
+                registerWoodItems(TerrestriaItems.WILLOW);
+                registerWoodItems(TerrestriaItems.YUCCA_PALM);
+
+                registerWoodBlockFamily(TraverseItems.FIR_LOG, TraverseItems.FIR_WOOD,
+                        TraverseItems.STRIPPED_FIR_LOG, TraverseItems.STRIPPED_FIR_WOOD,
+                        TraverseBlockFamilies.FIR);
             }
 
             private ShapelessRecipeBuilder createConcretePowder(Item powder, Item dye) {
@@ -131,7 +167,84 @@ public class CrossPollinationRecipeProvider extends FabricRecipeProvider {
                         .requires(dye)
                         .unlockedBy("has_dye", InventoryChangeTrigger.TriggerInstance.hasItems(dye));
             }
+
+            /*
+             * Create mod custom recipes:
+             *
+             * Note at this time:
+             * - Create does not provide advancements for most of its custom recipes
+             * - We use builtInRegistryHolder() for now; will replace with direct keys later
+             */
+
+            private void registerWoodBlockFamily(Item log, Item wood, Item strippedLog, Item strippedWood, BlockFamily family) {
+                Item planks = family.getBaseBlock().asItem();
+
+                registerSingleOutputCutting(log, strippedLog);
+                registerSingleOutputCutting(wood, strippedWood);
+                registerSingleOutputCutting(strippedLog, planks, 6);
+                registerSingleOutputCutting(strippedWood, planks, 6);
+
+                registerSingleOutputCutting(planks, family.getVariants().get(BlockFamily.Variant.BUTTON).asItem());
+                registerSingleOutputCutting(planks, family.getVariants().get(BlockFamily.Variant.DOOR).asItem());
+                registerSingleOutputCutting(planks, family.getVariants().get(BlockFamily.Variant.FENCE).asItem());
+                registerSingleOutputCutting(planks, family.getVariants().get(BlockFamily.Variant.FENCE_GATE).asItem());
+                registerSingleOutputCutting(planks, family.getVariants().get(BlockFamily.Variant.PRESSURE_PLATE).asItem());
+                registerSingleOutputCutting(planks, family.getVariants().get(BlockFamily.Variant.SIGN).asItem());
+                registerSingleOutputCutting(planks, family.getVariants().get(BlockFamily.Variant.SLAB).asItem(), 2);
+                registerSingleOutputCutting(planks, family.getVariants().get(BlockFamily.Variant.STAIRS).asItem());
+                registerSingleOutputCutting(planks, family.getVariants().get(BlockFamily.Variant.TRAPDOOR).asItem());
+            }
+
+            private void registerWoodItems(WoodItems items) {
+                registerSingleOutputCutting(items.log, items.strippedLog);
+                registerSingleOutputCutting(items.strippedLog, items.planks, 6);
+
+                if (items.hasWood()) {
+                    registerSingleOutputCutting(items.wood, items.strippedWood);
+                    registerSingleOutputCutting(items.strippedWood, items.planks, 6);
+                }
+
+                if (items.hasQuarterLog()) {
+                    registerSingleOutputCutting(items.quarterLog, items.strippedQuarterLog);
+                    registerSingleOutputCutting(items.strippedQuarterLog, items.planks, 6);
+                }
+
+                registerSingleOutputCutting(items.planks, items.button);
+                registerSingleOutputCutting(items.planks, items.door);
+                registerSingleOutputCutting(items.planks, items.fence);
+                registerSingleOutputCutting(items.planks, items.fenceGate);
+                registerSingleOutputCutting(items.planks, items.pressurePlate);
+                registerSingleOutputCutting(items.planks, items.sign);
+                registerSingleOutputCutting(items.planks, items.slab, 2);
+                registerSingleOutputCutting(items.planks, items.stairs);
+                registerSingleOutputCutting(items.planks, items.trapdoor);
+            }
+
+            private void registerSingleOutputCutting(Item input, Item output) {
+                registerSingleOutputCutting(input, output, 1);
+            }
+
+            private void registerSingleOutputCutting(Item input, Item output, int count) {
+                Identifier inputId = idOf(input);
+                Identifier outputId = idOf(output);
+                Identifier id = Identifier.fromNamespaceAndPath("create", inputId.getPath())
+                        .withPrefix(inputId.getNamespace() + "_")
+                        .withSuffix("_to_" + outputId.getPath());
+
+                CuttingRecipe recipe = new CuttingRecipe(
+                        50,
+                        List.of(new ProcessingOutput(new ItemStackTemplate(output, count))),
+                        Ingredient.of(input)
+                );
+
+                this.output.accept(ResourceKey.create(Registries.RECIPE, id), recipe, null);
+            }
         };
+    }
+
+    private static Identifier idOf(ItemLike item) {
+        //noinspection deprecation
+        return item.asItem().builtInRegistryHolder().key().identifier();
     }
 
     @Override

@@ -6,9 +6,7 @@ import net.fabricmc.api.Environment;
 
 @Environment(EnvType.CLIENT)
 public class CrossPollinationClient implements ClientModInitializer {
-
     @Override
     public void onInitializeClient() {
-
     }
 }

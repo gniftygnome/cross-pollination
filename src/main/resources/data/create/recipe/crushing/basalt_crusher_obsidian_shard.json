@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredient": "basalt-crusher:obsidian_shard",
+  "processing_time": 500,
+  "results": [
+    {
+      "id": "create:powdered_obsidian"
+    },
+    {
+      "chance": 0.25,
+      "id": "terrestria:volcanic_sand"
+    }
+  ]
+}

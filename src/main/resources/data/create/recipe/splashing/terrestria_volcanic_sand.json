@@ -1,0 +1,15 @@
+{
+  "type": "create:splashing",
+  "ingredient": "terrestria:volcanic_sand",
+  "results": [
+    {
+      "chance": 0.125,
+      "count": 3,
+      "id": "create:zinc_nugget"
+    },
+    {
+      "chance": 0.05,
+      "id": "terrestria:andisol"
+    }
+  ]
+}

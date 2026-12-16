@@ -1,0 +1,10 @@
+{
+  "type": "create:milling",
+  "ingredient": "terrestria:volcanic_rock_cobblestone",
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "basalt-crusher:volcanic_gravel"
+    }
+  ]
+}

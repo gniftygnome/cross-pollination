@@ -1,0 +1,10 @@
+{
+  "type": "create:milling",
+  "ingredient": "basalt-crusher:volcanic_gravel",
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "basalt-crusher:obsidian_shard"
+    }
+  ]
+}
